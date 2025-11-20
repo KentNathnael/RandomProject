@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>4th Anniversary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #050816; color: #f5f5f5; scroll-behavior: smooth;
+    }
+
+    /* CAROUSEL BACKGROUND */
+    .carousel-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .carousel-bg img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .carousel-bg img.active {
+      opacity: 1;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px;
+      background: rgba(5, 8, 22, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .navbar-logo { font-weight: 700; letter-spacing: 0.08em; }
+
+    section {
+      min-height: 100vh;
+      padding: 96px 10vw 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      opacity: 0.9; max-width: 560px;
+      line-height: 1.6; margin-bottom: 24px;
+    }
+
+    /* BOX JUDUL + COUNTDOWN */
+    .title_box{
+      display: inline-block;                 /* biar ngikut panjang konten */
+      background-color: rgba(0, 0, 0, 0.45); /* opacity bisa dinaik-turunin */
+      backdrop-filter: blur(8px);
+      max-width: 90vw;                       /* biar aman di mobile */
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(32px); transition: .7s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* COUNTDOWN SECTION KHUSUS */
+    #countdown-section {
+      position: relative;
+      padding-top: 96px;                     /* ruang buat navbar */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown-grid {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .count-box {
+      min-width: 80px; padding: 16px;
+      background: rgba(15,23,42,0.9); border-radius: 20px;
+      border: 1px solid rgba(148,163,184,.4);
+      text-align: center;
+    }
+
+    .count-number { font-size: 1.8rem; font-weight: 700; }
+
+    /* WHERE */
+    #where-section {
+      background: linear-gradient(135deg, #020617, #0b1120);
+    }
+
+    .where-grid {
+      display: grid; gap: 32px;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    }
+
+    .where-card {
+      border-radius: 24px; padding: 24px;
+      background: rgba(15,23,42,.9);
+      border: 1px solid rgba(148,163,184,.3);
+    }
+
+    .where-main { font-size: 1.2rem; font-weight: 600; }
+
+    /* HIDDEN TEXT */
+    .hidden-reveal { opacity: 0; transition: opacity 1s; }
+    .hidden-reveal.visible { opacity: 1; }
+
+    /* ---------- RESPONSIVE (MOBILE) ---------- */
+    @media (max-width: 768px) {
+      section {
+        padding: 96px 16px 48px;
+      }
+
+      #countdown-section {
+        padding: 96px 16px 48px;
+      }
+
+      .title_box {
+        padding: 16px 18px;
+        max-width: 95vw;      /* biar tetap ada margin kiri-kanan */
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .section-subtitle {
+        font-size: 0.9rem;
+        max-width: 100%;
+      }
+
+      .countdown-grid {
+        justify-content: center;
+      }
+
+      .count-box {
+        min-width: 72px;
+        padding: 12px;
+      }
+
+      .where-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-logo">4th Anniversary</div>
+  </header>
+
+  <!-- SECTION 1: COUNTDOWN -->
+  <section id="countdown-section" class="reveal">
+
+    <!-- CAROUSEL BACKGROUND -->
+    <div class="carousel-bg">
+      <img src="6e0c89f8-a94d-4fb1-8c6e-2666c239fd55.JPG" class="active">
+      <img src="7e35afe5-ca67-4daa-919b-aca229f9cefb.jpg">
+      <img src="IMG_0836.JPG">
+    </div>
+
+    <div class="title_box">
+      <h1 class="section-title">4th Anniversary</h1>
+      <p class="section-subtitle">Counting down to our special moment together.</p>
+      <div class="countdown-grid" id="countdown">
+        <div class="count-box"><div class="count-number" id="days">00</div><div>Days</div></div>
+        <div class="count-box"><div class="count-number" id="hours">00</div><div>Hours</div></div>
+        <div class="count-box"><div class="count-number" id="minutes">00</div><div>Minutes</div></div>
+        <div class="count-box"><div class="count-number" id="seconds">00</div><div>Seconds</div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECTION 2: WHERE -->
+  <section id="where-section" class="reveal">
+    <h2 class="section-title">Santa is Coming to Town</h2>
+    <p class="section-subtitle">Lokasi akan muncul setelah countdown selesai.</p>
+
+    <div class="where-grid">
+      <!-- LEFT CARD (auto reveal) -->
+      <div class="where-card">
+        <div class="where-main" id="where-left">
+          TBA
+        </div>
+      </div>
+
+      <!-- RIGHT CARD (optional static note) -->
+      <div class="where-card">
+        <div class="where-main">
+            -6.866959, 107.603524
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // COUNTDOWN TARGET -> 21 Nov, 20:00 WIB
+    const targetDate = new Date("2025-11-21T20:00:00+07:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      const d = document.getElementById("days");
+      const h = document.getElementById("hours");
+      const m = document.getElementById("minutes");
+      const s = document.getElementById("seconds");
+
+      if (diff <= 0) {
+        d.textContent = h.textContent = m.textContent = s.textContent = "00";
+        document.getElementById("where-left").textContent = "Bandung — Venue Confidential";
+        document.getElementById("where-left").classList.add("visible");
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      d.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2,"0");
+      h.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2,"0");
+      m.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2,"0");
+      s.textContent = String(totalSeconds % 60).padStart(2,"0");
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // SCROLL REVEAL
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=> entry.isIntersecting && entry.target.classList.add("visible"));
+    }, { threshold: 0.2 });
+    reveals.forEach((el)=> observer.observe(el));
+
+    /* --- CAROUSEL BACKGROUND --- */
+    const carouselImages = document.querySelectorAll(".carousel-bg img");
+    let carouselIndex = 0;
+
+    function switchCarousel() {
+      carouselImages[carouselIndex].classList.remove("active");
+      carouselIndex = (carouselIndex + 1) % carouselImages.length;
+      carouselImages[carouselIndex].classList.add("active");
+    }
+
+    setInterval(switchCarousel, 5000);
+  </script>
+
+</body>
+</html>
